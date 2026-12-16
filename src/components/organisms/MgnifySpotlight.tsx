@@ -31,9 +31,18 @@ export const MgnifySpotlight: React.FC = () => {
       <div className="rounded-lg border-2 border-accent/60 bg-surface p-6 sm:p-8 lg:p-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-accent mb-2">
-              <Icon name="doc" className="w-4 h-4" />
-              <span>Rujukan alat bantu perencanaan</span>
+            <div className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold text-accent mb-3">
+              <span className="w-6 h-6 rounded bg-white p-1 ring-1 ring-black/10 inline-flex items-center justify-center shrink-0">
+                <img
+                  src="/logos/mgnify.svg"
+                  alt=""
+                  width={18}
+                  height={18}
+                  loading="lazy"
+                  className="w-full h-full object-contain"
+                />
+              </span>
+              <span>Rujukan alat bantu perencanaan PRD</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
               Anda Dapat Menggunakan mgnify by Razki untuk Menyusun PRD
@@ -85,4 +94,3 @@ export const MgnifySpotlight: React.FC = () => {
     </section>
   );
 };
-

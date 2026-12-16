@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import { MGNIFY_URL } from '../../data/vibeStages';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { setMobileNav, toggleMobileNav, toggleTheme } from '../../store/slices/uiSlice';
 import { Icon } from '../atoms/Icon';
@@ -56,7 +55,7 @@ export const TopNavBar: React.FC = () => {
           className="min-h-[44px] inline-flex items-baseline gap-2 py-2 rounded-md"
         >
           <span className="text-base sm:text-lg font-extrabold tracking-tight text-ink">
-            How to Vibe Code
+            Vibe Code
           </span>
           <span className="font-mono text-xs text-ink-tertiary">oleh Razki</span>
         </a>
@@ -78,16 +77,6 @@ export const TopNavBar: React.FC = () => {
             </span>
           </button>
 
-          <a
-            href={MGNIFY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden lg:inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-md bg-accent text-on-accent hover:bg-accent-hover text-xs font-semibold transition-colors"
-          >
-            <span>Buka mgnify</span>
-            <Icon name="external" className="w-3.5 h-3.5" />
-          </a>
-
           <button
             ref={menuTriggerRef}
             type="button"
@@ -108,18 +97,6 @@ export const TopNavBar: React.FC = () => {
           className="md:hidden border-t border-border-subtle bg-surface px-4 py-4 shadow-sm"
         >
           <NavLinks orientation="vertical" />
-          <div className="mt-3 pt-3 border-t border-border-subtle">
-            <a
-              href={MGNIFY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => dispatch(setMobileNav(false))}
-              className="w-full min-h-[44px] px-4 py-2.5 rounded-md bg-accent text-on-accent hover:bg-accent-hover inline-flex items-center justify-center gap-2 text-sm font-semibold"
-            >
-              <span>Susun PRD di mgnify by Razki</span>
-              <Icon name="external" className="w-4 h-4" />
-            </a>
-          </div>
         </div>
       )}
     </header>

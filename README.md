@@ -1,4 +1,4 @@
-# How to Vibe Code oleh Razki
+# Vibe Code oleh Razki
 
 Panduan terstruktur delapan tahap untuk membangun aplikasi web bersama agen AI, menggunakan bahasa Indonesia formal yang ringkas dan mudah dipahami.
 

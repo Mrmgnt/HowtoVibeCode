@@ -4,6 +4,7 @@ import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { setActiveStageId, setPlanningMethod } from '../../store/slices/uiSlice';
 import { Badge } from '../atoms/Badge';
 import { Icon } from '../atoms/Icon';
+import { ToolBadge } from '../atoms/ToolBadge';
 import { PromptBlock } from '../molecules/PromptBlock';
 
 export const WorkflowSection: React.FC = () => {
@@ -60,7 +61,7 @@ export const WorkflowSection: React.FC = () => {
           </h2>
         </div>
         <p className="text-sm text-ink-secondary max-w-md">
-          Ikuti urutan dari Tahap 01 hingga Tahap 08. Setiap tahap dilengkapi daftar perangkat, keluaran berkas yang diharapkan, dan contoh prompt siap salin.
+          Ikuti urutan dari Tahap 01 hingga Tahap 08. Setiap tahap dilengkapi logo perangkat, keluaran berkas yang diharapkan, dan contoh prompt siap salin.
         </p>
       </div>
 
@@ -132,15 +133,10 @@ export const WorkflowSection: React.FC = () => {
 
               <div className="flex flex-wrap items-center gap-2 mb-5">
                 <span className="text-xs font-medium text-ink-tertiary mr-1">
-                  Perangkat:
+                  Perangkat & teknologi:
                 </span>
                 {stage.tools.map((tool) => (
-                  <Badge
-                    key={tool}
-                    tone={tool.includes('mgnify') ? 'accent' : 'neutral'}
-                  >
-                    {tool}
-                  </Badge>
+                  <ToolBadge key={tool} name={tool} />
                 ))}
               </div>
 
@@ -225,10 +221,22 @@ export const WorkflowSection: React.FC = () => {
                       aria-labelledby="tab-mgnify"
                       className="rounded-lg border border-border-subtle bg-canvas p-5"
                     >
-                      <h4 className="text-base font-bold text-ink">
-                        Menyusun PRD Terpandu melalui mgnify by Razki
-                      </h4>
-                      <p className="text-sm text-ink-secondary leading-relaxed mt-2">
+                      <div className="flex items-center gap-2.5">
+                        <span className="w-6 h-6 rounded bg-white p-1 ring-1 ring-black/10 inline-flex items-center justify-center shrink-0">
+                          <img
+                            src="/logos/mgnify.svg"
+                            alt=""
+                            width={18}
+                            height={18}
+                            loading="lazy"
+                            className="w-full h-full object-contain"
+                          />
+                        </span>
+                        <h4 className="text-base font-bold text-ink">
+                          Menyusun PRD Terpandu melalui mgnify by Razki
+                        </h4>
+                      </div>
+                      <p className="text-sm text-ink-secondary leading-relaxed mt-2.5">
                         Apabila Anda ingin menghasilkan dokumen PRD lengkap tanpa menyusun struktur prompt secara manual, buka{' '}
                         <strong className="font-semibold text-ink">mgnify by Razki</strong>. Masukkan gambaran singkat aplikasi yang ingin dibangun, jawab pertanyaan klarifikasi otomatis, lalu unduh atau salin hasil PRD Markdown ke dalam berkas{' '}
                         <code className="font-mono text-xs text-ink">docs/PRD.md</code> di proyek Anda.

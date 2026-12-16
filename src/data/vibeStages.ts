@@ -29,7 +29,7 @@ export interface CorePrinciple {
   practice: string;
 }
 
-export const CODING_AGENTS = ['Gemini / Antigravity', 'Codex', 'Windsurf', 'Claude Code'];
+export const CODING_AGENTS = ['Gemini', 'Antigravity', 'Codex', 'Windsurf', 'Claude Code'];
 
 export const CORE_PRINCIPLES: CorePrinciple[] = [
   {
@@ -134,7 +134,7 @@ Setelah saya menjawab, berikan prompt Google Stitch yang lengkap beserta draf at
     shortTitle: 'Frontend',
     title: 'Implementasi Antarmuka Frontend',
     phaseGroup: 'Implementasi & Rilis',
-    tools: CODING_AGENTS,
+    tools: [...CODING_AGENTS, 'React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Redux Toolkit'],
     summary:
       'Masuk ke lingkungan agen pengkodean (Antigravity, Codex, Windsurf, atau Claude Code) untuk membangun antarmuka aplikasi berdasarkan PRD dan folder uiux/. Fokus tahap ini adalah menerjemahkan rancangan layar menjadi komponen terstruktur yang responsif di ponsel maupun desktop.',
     deliverable: 'Kode komponen frontend modular (atoms, molecules, organisms), pengaturan state Redux Toolkit, dan tata letak responsif.',
@@ -164,7 +164,7 @@ Ketentuan pengerjaan:
     shortTitle: 'Backend',
     title: 'Pengembangan Backend & Skema Basis Data',
     phaseGroup: 'Implementasi & Rilis',
-    tools: CODING_AGENTS,
+    tools: [...CODING_AGENTS, 'PostgreSQL', 'Docker'],
     summary:
       'Bangun fondasi penyimpanan data dan logika bisnis di sisi server sesuai skema yang telah disepakati di PRD. Tahap ini mencakup pembuatan tabel basis data, ORM atau layanan API (seperti Drizzle ORM, PostgreSQL, atau PostgREST), migrasi skema, serta data awal untuk pengujian lokal.',
     deliverable: 'Skema basis data, skrip migrasi dan seed, serta endpoint API yang telah diuji berjalan di lingkungan lokal.',
@@ -197,7 +197,7 @@ Sertakan validasi input pada setiap endpoint, penanganan pesan galat yang terstr
     shortTitle: 'Integrasi API',
     title: 'Integrasi API & Koneksi Data Frontend',
     phaseGroup: 'Implementasi & Rilis',
-    tools: CODING_AGENTS,
+    tools: [...CODING_AGENTS, 'Redux Toolkit', 'PostgreSQL'],
     summary:
       'Hubungkan antarmuka frontend yang telah dibangun pada Tahap 03 dengan endpoint API nyata dari Tahap 04. Seluruh data contoh statis pada antarmuka dihapus dan digantikan oleh aliran data langsung dari basis data.',
     deliverable: 'Aliran baca-tulis data ujung ke ujung (end-to-end) antara formulir antarmuka, Redux Toolkit / RTK Query, dan basis data.',

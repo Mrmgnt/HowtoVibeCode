@@ -35,7 +35,7 @@ typography:
 
 ## Identity & Mood
 
-How to Vibe Code adalah buku panduan rekayasa perangkat lunak praktis karya Razki. Gaya visualnya mengadopsi karakter **Editorial Engineering Manual**: lembaran kertas arsip hangat dengan garis batas struktural tegas, indeks penomoran tahap bergaya dokumen teknis (`01` hingga `08`), dan keterbacaan teks bahasa Indonesia yang jernih tanpa ornamen AI generik.
+Vibe Code adalah buku panduan rekayasa perangkat lunak praktis karya Razki. Gaya visualnya mengadopsi karakter **Editorial Engineering Manual**: lembaran kertas arsip hangat dengan garis batas struktural tegas, indeks penomoran tahap bergaya dokumen teknis (`01` hingga `08`), dan keterbacaan teks bahasa Indonesia yang jernih tanpa ornamen AI generik.
 
 Dial liveliness ditetapkan pada **ENERGY 2 / RHYTHM 3 / MOTION 2**:
 - **ENERGY 2 (Balanced):** Pembuka halaman tegas melalui judul berproporsi editorial dan peta arsitektur 8 tahap yang dapat diklik langsung.

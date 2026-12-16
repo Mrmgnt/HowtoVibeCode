@@ -8,7 +8,7 @@ export const Footer: React.FC = () => {
       <div className="max-w-manual mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
           <div className="text-base font-extrabold text-ink tracking-tight">
-            How to Vibe Code <span className="font-mono text-xs font-normal text-ink-tertiary">oleh Razki</span>
+            Vibe Code <span className="font-mono text-xs font-normal text-ink-tertiary">oleh Razki</span>
           </div>
           <p className="text-xs sm:text-sm text-ink-secondary mt-1.5 max-w-md">
             Panduan praktis delapan tahap membangun perangkat lunak terstruktur bersama agen AI, dilengkapi rujukan penyusunan PRD melalui mgnify by Razki.
@@ -38,8 +38,18 @@ export const Footer: React.FC = () => {
             href={MGNIFY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-md bg-accent-soft text-accent-soft-ink font-semibold hover:opacity-90 transition-opacity"
+            className="min-h-[44px] px-3.5 inline-flex items-center gap-2 rounded-md bg-accent-soft text-accent-soft-ink font-semibold hover:opacity-90 transition-opacity"
           >
+            <span className="w-4 h-4 rounded bg-white p-0.5 ring-1 ring-black/10 inline-flex items-center justify-center shrink-0">
+              <img
+                src="/logos/mgnify.svg"
+                alt=""
+                width={14}
+                height={14}
+                loading="lazy"
+                className="w-full h-full object-contain"
+              />
+            </span>
             <span>mgnify by Razki</span>
             <Icon name="external" className="w-3.5 h-3.5" />
           </a>
@@ -48,7 +58,7 @@ export const Footer: React.FC = () => {
 
       <div className="border-t border-border-subtle">
         <div className="max-w-manual mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-ink-tertiary">
-          <span>&copy; 2026 How to Vibe Code oleh Razki.</span>
+          <span>&copy; 2026 Vibe Code oleh Razki.</span>
           <span className="font-mono">8 Tahap: Perencanaan hingga Pengujian</span>
         </div>
       </div>
