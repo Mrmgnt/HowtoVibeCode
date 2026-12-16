@@ -46,10 +46,10 @@ export const PipelineMap: React.FC = () => {
         <img
           src="/images/vibe-code-flow.png"
           alt="Diagram alur 8 tahap Vibe Code: 1. Planning (ChatGPT, Gemini, DeepSeek, Claude), 2. Design UI/UX (Google Stitch), dilanjutkan 3. Frontend, 4. Backend, 5. Integrate API & Connect Frontend, 6. Implement Auth, 7. Deployment, dan 8. Testing (Optional) menggunakan Gemini, Codex, Windsurf, dan Claude Code."
-          width={642}
-          height={256}
+          width={1024}
+          height={448}
           fetchpriority="high"
-          className="w-full max-w-4xl mx-auto h-auto object-contain"
+          className="w-full max-w-[1024px] mx-auto h-auto object-contain"
         />
         <figcaption className="mt-3 pt-3 border-t border-neutral-200 text-center text-xs text-neutral-600">
           Gambaran utuh alur kerja delapan tahap Vibe Code dari perencanaan hingga pengujian.
