@@ -96,3 +96,4 @@ export const ALL_SHOWCASE_TOOLS = [
 export function getToolLogo(name: string): ToolMeta | undefined {
   return TOOL_LOGOS[name];
 }
+
