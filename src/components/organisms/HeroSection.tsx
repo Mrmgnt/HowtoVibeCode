@@ -23,30 +23,37 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="alur-kerja"
-      className="w-full pt-8 sm:pt-12 lg:pt-16 pb-10 sm:pb-14 scroll-mt-24"
+      className="w-full pt-10 sm:pt-14 lg:pt-20 pb-12 sm:pb-16 scroll-mt-24"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-10 sm:mb-12">
-        <div className="lg:col-span-7">
-          <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-ink tracking-tight leading-[1.15]">
-            Vibe Code: Panduan Terstruktur Membangun Aplikasi Web Bersama Agen AI
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end mb-12 sm:mb-14">
+        <div className="lg:col-span-8">
+          <h1 className="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-ink tracking-tight leading-[1.12]">
+            Panduan Membangun Aplikasi Web{' '}
+            <span className="font-serif italic font-normal text-accent">
+              Secara Terarah
+            </span>{' '}
+            Bersama Agen AI
           </h1>
           <p className="mt-5 text-base sm:text-lg text-ink-secondary leading-relaxed max-w-2xl">
-            Vibe Code disusun oleh Razki sebagai pegangan praktis bagi siapa saja yang ingin mengembangkan perangkat lunak secara terarah. Alur kerjanya membagi proses pembangunan produk menjadi delapan tahap yang jelas, mulai dari perumusan dokumen PRD, perancangan UI/UX, hingga aplikasi siap dirilis ke publik.
+            Vibe Code disusun oleh Razki sebagai pegangan praktis mengembangkan perangkat lunak dari nol hingga siap rilis. Setiap tahap diatur berurutan mulai dari perumusan dokumen PRD, perancangan antarmuka, sampai pengujian akhir.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <Button variant="primary" onClick={handleStartReading}>
-              <span>Pelajari Tahap 01</span>
-              <Icon name="arrow-down" className="w-4 h-4" />
+              <span>Mulai dari Tahap 01</span>
+              <Icon
+                name="arrow-down"
+                className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5"
+              />
             </Button>
 
             <a
               href={MGNIFY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 min-h-[44px] px-4 py-2.5 rounded-md text-sm font-semibold bg-surface text-ink border border-border-strong hover:bg-surface-muted transition-colors"
+              className="group inline-flex items-center justify-center gap-2.5 min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold bg-surface text-ink ring-1 ring-border-strong/45 shadow-[0_1px_3px_rgba(20,20,19,0.05)] hover:bg-surface-muted/70 hover:ring-border-strong/80 hover:-translate-y-0.5 transition-all duration-200"
             >
-              <span className="w-5 h-5 rounded bg-white p-0.5 ring-1 ring-black/10 inline-flex items-center justify-center shrink-0">
+              <span className="w-5 h-5 rounded-full bg-white p-0.5 ring-1 ring-black/10 inline-flex items-center justify-center shrink-0">
                 <img
                   src="/logos/mgnify.svg"
                   alt=""
@@ -55,90 +62,79 @@ export const HeroSection: React.FC = () => {
                   className="w-full h-full object-contain"
                 />
               </span>
-              <span>Susun PRD dengan mgnify by Razki</span>
-              <Icon name="external" className="w-4 h-4" />
+              <span>Susun PRD di mgnify by Razki</span>
+              <Icon
+                name="external"
+                className="w-3.5 h-3.5 text-ink-tertiary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
+              />
             </a>
           </div>
         </div>
 
         <aside
           aria-label="Ringkasan dokumen panduan"
-          className="lg:col-span-5 rounded-lg border border-border-subtle bg-surface-muted/70 p-5 sm:p-6"
+          className="lg:col-span-4 lg:border-l lg:border-border-subtle lg:pl-8 space-y-4"
         >
-          <div className="font-mono text-xs font-semibold text-ink-tertiary pb-3 mb-4 border-b border-border-subtle">
-            Ringkasan panduan Vibe Code
+          <div>
+            <div className="text-xs font-medium text-ink-tertiary">Disusun oleh</div>
+            <div className="text-sm font-bold text-ink mt-0.5">Razki (MagnetDev / RazDev)</div>
           </div>
-          <dl className="space-y-3 text-sm">
-            <div className="flex flex-col sm:flex-row sm:justify-between gap-1">
-              <dt className="text-ink-tertiary font-medium">Penyusun</dt>
-              <dd className="text-ink font-semibold sm:text-right">Razki (MagnetDev / RazDev)</dd>
-            </div>
-            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 pt-2 border-t border-border-subtle/70">
-              <dt className="text-ink-tertiary font-medium">Cakupan Alur</dt>
-              <dd className="text-ink font-semibold sm:text-right">7 Tahap Inti + 1 Tahap Pengujian</dd>
-            </div>
-            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 pt-2 border-t border-border-subtle/70">
-              <dt className="text-ink-tertiary font-medium">Alat Bantu PRD</dt>
-              <dd className="sm:text-right">
-                <a
-                  href={MGNIFY_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-accent font-semibold underline underline-offset-4 hover:opacity-85"
-                >
-                  mgnify by Razki (PRDPlanner)
-                </a>
-              </dd>
-            </div>
-            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 pt-2 border-t border-border-subtle/70">
-              <dt className="text-ink-tertiary font-medium">Standar Antarmuka</dt>
-              <dd className="text-ink font-semibold sm:text-right">DESIGN.md + Filter Anti-Slop</dd>
-            </div>
-          </dl>
+          <div className="pt-3 border-t border-border-subtle/70">
+            <div className="text-xs font-medium text-ink-tertiary">Struktur Pengerjaan</div>
+            <div className="text-sm font-bold text-ink mt-0.5">7 Tahap Inti + 1 Pengujian Opsional</div>
+          </div>
+          <div className="pt-3 border-t border-border-subtle/70">
+            <div className="text-xs font-medium text-ink-tertiary">Rujukan Perencanaan PRD</div>
+            <a
+              href={MGNIFY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline underline-offset-4 mt-0.5"
+            >
+              <span>mgnify by Razki (PRDPlanner)</span>
+              <Icon name="external" className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </aside>
       </div>
 
       <PipelineMap />
 
-      <div className="mt-8 rounded-lg border border-border-subtle bg-surface p-5 sm:p-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-border-subtle">
-          <h2 className="text-base font-bold text-ink">
-            Perangkat AI & Teknologi yang Digunakan dalam Vibe Code
+      <div className="mt-12 pt-8 border-t border-border-subtle/70">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5">
+          <h2 className="text-sm font-bold text-ink">
+            Ekosistem Perangkat AI & Teknologi yang Digunakan
           </h2>
-          <span className="font-mono text-xs text-ink-tertiary">
-            {ALL_SHOWCASE_TOOLS.length} perangkat ekosistem
+          <span className="text-xs text-ink-tertiary">
+            Perencanaan, desain UI/UX, agen kode, hingga rilis produksi
           </span>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2.5">
+        <div className="flex flex-wrap gap-2">
           {ALL_SHOWCASE_TOOLS.map((item) => {
             const meta = getToolLogo(item.name);
             return (
               <div
                 key={item.name}
-                className="flex items-center gap-2.5 rounded-md border border-border-subtle bg-canvas px-3 py-2.5"
+                className="inline-flex items-center gap-2 rounded-full bg-surface/85 ring-1 ring-border-subtle/90 pl-2 pr-3.5 py-1.5 transition-all duration-200 hover:bg-surface hover:-translate-y-0.5 hover:shadow-sm"
               >
                 {meta && (
                   <span
-                    className={`w-7 h-7 rounded-md inline-flex items-center justify-center shrink-0 ${
-                      meta.needsLightPlate
-                        ? 'bg-white p-1 ring-1 ring-black/10'
-                        : 'bg-surface p-1 border border-border-subtle'
+                    className={`w-5 h-5 rounded-full inline-flex items-center justify-center shrink-0 ${
+                      meta.needsLightPlate ? 'bg-white p-0.5 ring-1 ring-black/10' : ''
                     }`}
                   >
                     <img
                       src={meta.logo}
                       alt=""
-                      width={22}
-                      height={22}
+                      width={18}
+                      height={18}
                       loading="lazy"
                       className="w-full h-full object-contain"
                     />
                   </span>
                 )}
-                <div className="min-w-0">
-                  <div className="text-xs font-bold text-ink truncate">{item.name}</div>
-                  <div className="text-[11px] text-ink-tertiary truncate">{item.role}</div>
-                </div>
+                <span className="text-xs font-semibold text-ink">{item.name}</span>
+                <span className="text-[11px] text-ink-tertiary">{item.role}</span>
               </div>
             );
           })}

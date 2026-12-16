@@ -43,16 +43,17 @@ export const ToolBadge: React.FC<ToolBadgeProps> = ({
   const meta = TOOL_LOGOS[name];
   const isHighlight = highlight || name === 'mgnify by Razki';
 
-  const padClass = size === 'sm' ? 'px-2 py-1 text-xs gap-1.5' : 'px-2.5 py-1.5 text-xs gap-2';
+  const padClass =
+    size === 'sm' ? 'pl-1.5 pr-2.5 py-1 text-xs gap-1.5' : 'pl-2 pr-3 py-1 text-xs gap-2';
   const toneClass = isHighlight
-    ? 'bg-accent-soft text-accent-soft-ink border border-accent/50 font-semibold'
-    : 'bg-surface text-ink border border-border-subtle font-medium';
+    ? 'bg-accent-soft text-accent-soft-ink ring-1 ring-accent/30 font-semibold'
+    : 'bg-surface/90 text-ink ring-1 ring-border-subtle/90 font-medium';
 
   return (
-    <span className={`inline-flex items-center rounded-md ${padClass} ${toneClass}`}>
+    <span className={`inline-flex items-center rounded-full ${padClass} ${toneClass}`}>
       {meta && (
         <span
-          className={`inline-flex items-center justify-center rounded shrink-0 ${
+          className={`inline-flex items-center justify-center rounded-full shrink-0 ${
             size === 'sm' ? 'w-4 h-4' : 'w-5 h-5'
           } ${meta.needsLightPlate ? 'bg-white p-0.5 ring-1 ring-black/10' : ''}`}
         >
@@ -96,4 +97,3 @@ export const ALL_SHOWCASE_TOOLS = [
 export function getToolLogo(name: string): ToolMeta | undefined {
   return TOOL_LOGOS[name];
 }
-

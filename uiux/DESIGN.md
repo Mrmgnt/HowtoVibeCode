@@ -30,6 +30,7 @@ colors:
     on-accent: '#111110'
 typography:
   sans: Plus Jakarta Sans
+  serif: Instrument Serif
   mono: JetBrains Mono
 ---
 
@@ -51,11 +52,12 @@ Palet dibatasi pada dua warna dasar netral hangat (kertas dan tinta karbon) dita
 
 ## Typography
 
+- **Instrument Serif:** Digunakan untuk aksen editorial pada judul utama serta angka bab besar (`01` s.d. `08`) tanpa bingkai kotak hitam agar hierarki terasa organik dan berkarakter manusia.
 - **Plus Jakarta Sans:** Dipilih karena proporsi huruf humanis modern yang sangat nyaman dan akrab untuk teks bahasa Indonesia formal berlajur panjang.
-- **JetBrains Mono:** Dibatasi ketat untuk penanda indeks teknis (`01` s.d. `08`), pintasan papan ketik (`Shift + Tab`), nama berkas (`uiux/DESIGN.md`), dan blok contoh prompt yang disalin pengguna.
+- **JetBrains Mono:** Dibatasi ketat untuk pintasan papan ketik (`Shift + Tab`), nama berkas (`uiux/DESIGN.md`), dan blok contoh prompt yang disalin pengguna.
 
 ## Shapes, Borders & Rhythm
 
-- **Sudut komponen:** Tombol dan kontrol menggunakan radius `6px` (`rounded-md`), sedangkan panel kerja dan blok prompt menggunakan `10px` (`rounded-lg`). Hindari penggunaan bentuk kapsul penuh (`rounded-full`) secara seragam.
-- **Kedalaman struktural:** Hierarki dibangun melalui perbedaan warna permukaan (`canvas`, `surface`, `surface-muted`) dan garis `1px` tegas, bukan tumpukan bayangan kabur atau kartu di dalam kartu.
+- **Kontrol taktil & mengalir:** Tombol utama menggunakan sudut `12px` (`rounded-xl`) dengan transisi elevasi halus saat disentuh, pengubah tema menggunakan *recessed track switch* yang ringkas, dan pemilih metode menggunakan *segmented control* terpadu.
+- **Aliran terbuka (tanpa Nested Boxes):** Bab tahapan dan prinsip kerja dipisahkan oleh ruang kosong dan garis pembatas tipis (`1px`), bukan kotak di dalam kotak. Bayangan lembut satu tingkat dipakai secara selektif hanya pada lembar bagan utama dan kontrol aktif untuk menandai kedalaman.
 - **Responsivitas 3 Rentang:** Tata letak dirancang spesifik untuk ponsel (`<640px`), tablet (`640px-1024px`), dan desktop (`>1024px`) dengan tinggi area sentuh minimum `44px`.

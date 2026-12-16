@@ -9,8 +9,8 @@ interface NavLinksProps {
 const NAV_ITEMS = [
   { id: 'alur-kerja', label: 'Alur Kerja' },
   { id: 'mgnify', label: 'mgnify PRD' },
-  { id: 'prinsip', label: 'Prinsip Dasar' },
-  { id: 'panduan-tahap', label: 'Panduan 8 Tahap' },
+  { id: 'prinsip', label: 'Prinsip' },
+  { id: 'panduan-tahap', label: '8 Tahap' },
 ];
 
 export const NavLinks: React.FC<NavLinksProps> = ({ orientation = 'horizontal' }) => {
@@ -46,13 +46,34 @@ export const NavLinks: React.FC<NavLinksProps> = ({ orientation = 'horizontal' }
     }
   };
 
-  const containerClasses =
-    orientation === 'vertical'
-      ? 'flex flex-col items-stretch gap-1 w-full'
-      : 'flex items-center gap-2 lg:gap-4';
+  if (orientation === 'vertical') {
+    return (
+      <div className="flex flex-col items-stretch gap-1 w-full">
+        {NAV_ITEMS.map((item) => {
+          const isActive = activeSection === item.id;
+          return (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={(e) => handleNavigate(e, item.id)}
+              aria-current={isActive ? 'location' : undefined}
+              className={`min-h-[44px] px-3.5 inline-flex items-center justify-between text-sm rounded-xl transition-colors ${
+                isActive
+                  ? 'text-ink font-semibold bg-surface-muted'
+                  : 'text-ink-secondary hover:text-ink hover:bg-surface-muted/60'
+              }`}
+            >
+              <span>{item.label}</span>
+              {isActive && <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-accent" />}
+            </a>
+          );
+        })}
+      </div>
+    );
+  }
 
   return (
-    <div className={containerClasses}>
+    <div className="inline-flex items-center gap-1 p-1 rounded-full bg-surface-muted/60 ring-1 ring-border-subtle/70">
       {NAV_ITEMS.map((item) => {
         const isActive = activeSection === item.id;
         return (
@@ -61,10 +82,10 @@ export const NavLinks: React.FC<NavLinksProps> = ({ orientation = 'horizontal' }
             href={`#${item.id}`}
             onClick={(e) => handleNavigate(e, item.id)}
             aria-current={isActive ? 'location' : undefined}
-            className={`min-h-[44px] px-3 inline-flex items-center text-sm font-medium rounded-md transition-colors ${
+            className={`min-h-[44px] py-2 px-4 inline-flex items-center text-xs lg:text-sm rounded-full transition-all duration-200 ${
               isActive
-                ? 'text-accent font-semibold bg-accent-soft/70'
-                : 'text-ink-secondary hover:text-ink hover:bg-surface-muted'
+                ? 'bg-surface text-ink font-semibold shadow-sm'
+                : 'text-ink-secondary hover:text-ink font-medium'
             }`}
           >
             {item.label}

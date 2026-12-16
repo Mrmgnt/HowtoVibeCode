@@ -43,8 +43,10 @@ export const TopNavBar: React.FC = () => {
     window.history.replaceState(null, '', '#alur-kerja');
   };
 
+  const isDark = theme === 'dark';
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border-subtle bg-canvas/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-border-subtle/70 bg-canvas/85 backdrop-blur-md">
       <nav
         aria-label="Navigasi utama"
         className="max-w-manual mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4"
@@ -52,28 +54,48 @@ export const TopNavBar: React.FC = () => {
         <a
           href="#alur-kerja"
           onClick={scrollToTop}
-          className="min-h-[44px] inline-flex items-baseline gap-2 py-2 rounded-md"
+          className="group min-h-[44px] inline-flex items-baseline gap-2 py-2 rounded-lg"
         >
-          <span className="text-base sm:text-lg font-extrabold tracking-tight text-ink">
-            Vibe Code
+          <span className="text-lg sm:text-xl font-extrabold tracking-tight text-ink">
+            Vibe <span className="font-serif italic font-normal text-[1.35rem] text-accent">Code</span>
           </span>
-          <span className="font-mono text-xs text-ink-tertiary">oleh Razki</span>
+          <span className="text-xs text-ink-tertiary font-medium">oleh Razki</span>
         </a>
 
-        <div className="hidden md:flex items-center gap-2">
+        <div className="hidden md:flex items-center">
           <NavLinks orientation="horizontal" />
         </div>
 
         <div className="flex items-center gap-2">
           <button
             type="button"
+            role="switch"
+            aria-checked={isDark}
+            aria-label={isDark ? 'Mode gelap aktif, beralih ke mode terang' : 'Mode terang aktif, beralih ke mode gelap'}
             onClick={() => dispatch(toggleTheme())}
-            aria-label={theme === 'dark' ? 'Aktifkan tema terang' : 'Aktifkan tema gelap'}
-            className="min-h-[44px] px-3 py-2 rounded-md border border-border-strong bg-surface text-ink hover:bg-surface-muted inline-flex items-center gap-2 text-xs font-semibold transition-colors"
+            className="group min-h-[44px] inline-flex items-center px-1.5 rounded-full"
           >
-            <Icon name={theme === 'dark' ? 'sun' : 'moon'} className="w-4 h-4" />
-            <span className="hidden sm:inline">
-              {theme === 'dark' ? 'Tema Terang' : 'Tema Gelap'}
+            <span className="inline-flex items-center gap-1 p-1 rounded-full bg-surface-muted/90 ring-1 ring-border-subtle transition-colors group-hover:ring-border-strong/50">
+              <span
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition-all duration-200 ${
+                  !isDark
+                    ? 'bg-surface text-ink shadow-sm font-semibold'
+                    : 'text-ink-tertiary'
+                }`}
+              >
+                <Icon name="sun" className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Terang</span>
+              </span>
+              <span
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition-all duration-200 ${
+                  isDark
+                    ? 'bg-surface text-ink shadow-sm font-semibold'
+                    : 'text-ink-tertiary'
+                }`}
+              >
+                <Icon name="moon" className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Gelap</span>
+              </span>
             </span>
           </button>
 
@@ -83,7 +105,7 @@ export const TopNavBar: React.FC = () => {
             onClick={() => dispatch(toggleMobileNav())}
             aria-expanded={isMobileNavOpen}
             aria-controls="mobile-nav-panel"
-            className="md:hidden min-h-[44px] px-3 py-2 rounded-md border border-border-strong bg-surface text-ink hover:bg-surface-muted inline-flex items-center gap-2 text-xs font-semibold"
+            className="md:hidden min-h-[44px] px-3.5 py-2 rounded-full bg-surface-muted/90 ring-1 ring-border-subtle text-ink hover:bg-surface inline-flex items-center gap-2 text-xs font-semibold transition-all"
           >
             <Icon name={isMobileNavOpen ? 'close' : 'menu'} className="w-4 h-4" />
             <span>{isMobileNavOpen ? 'Tutup' : 'Menu'}</span>
@@ -94,7 +116,7 @@ export const TopNavBar: React.FC = () => {
       {isMobileNavOpen && (
         <div
           id="mobile-nav-panel"
-          className="md:hidden border-t border-border-subtle bg-surface px-4 py-4 shadow-sm"
+          className="md:hidden border-t border-border-subtle/80 bg-canvas/95 backdrop-blur-md px-4 py-3"
         >
           <NavLinks orientation="vertical" />
         </div>

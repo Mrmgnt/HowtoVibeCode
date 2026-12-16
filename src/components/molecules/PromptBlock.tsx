@@ -43,23 +43,23 @@ export const PromptBlock: React.FC<PromptBlockProps> = ({ prompt }) => {
   };
 
   return (
-    <div className="rounded-lg border border-border-subtle bg-canvas overflow-hidden">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3 bg-surface-muted border-b border-border-subtle">
+    <div className="rounded-2xl bg-surface ring-1 ring-border-subtle/90 shadow-[0_6px_24px_-14px_rgba(20,20,19,0.08)] overflow-hidden">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-3.5 bg-surface-muted/55 border-b border-border-subtle/70">
         <div>
-          <div className="text-xs font-mono font-semibold text-ink">{prompt.label}</div>
-          <p className="text-xs text-ink-secondary mt-0.5">{prompt.contextNote}</p>
+          <div className="text-xs font-semibold text-ink">{prompt.label}</div>
+          <p className="text-xs text-ink-tertiary mt-0.5">{prompt.contextNote}</p>
         </div>
         <button
           type="button"
           onClick={handleCopy}
-          className={`min-h-[44px] px-3.5 py-2 rounded-md text-xs font-semibold inline-flex items-center justify-center gap-2 border transition-colors shrink-0 ${
+          className={`min-h-[44px] py-2 px-4 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all duration-200 active:scale-[0.97] shrink-0 ${
             isCopied
-              ? 'bg-accent text-on-accent border-accent'
-              : 'bg-surface text-ink border-border-strong hover:bg-canvas'
+              ? 'bg-accent text-on-accent shadow-sm'
+              : 'bg-surface text-ink ring-1 ring-border-subtle shadow-sm hover:ring-border-strong/60 hover:-translate-y-0.5'
           }`}
         >
-          <Icon name={isCopied ? 'check' : 'copy'} className="w-4 h-4" />
-          <span>{isCopied ? 'Prompt tersalin' : 'Salin Prompt'}</span>
+          <Icon name={isCopied ? 'check' : 'copy'} className="w-3.5 h-3.5" />
+          <span>{isCopied ? 'Tersalin' : 'Salin Prompt'}</span>
         </button>
       </div>
 
@@ -71,16 +71,15 @@ export const PromptBlock: React.FC<PromptBlockProps> = ({ prompt }) => {
       {isError && (
         <div
           role="alert"
-          className="px-4 py-2 text-xs font-medium bg-accent-soft text-accent-soft-ink border-b border-accent/30"
+          className="px-5 py-2.5 text-xs font-medium bg-accent-soft text-accent-soft-ink border-b border-accent/25"
         >
           Izin papan klip tidak tersedia di peramban ini. Silakan pilih teks di bawah lalu tekan Ctrl+C.
         </div>
       )}
 
-      <pre className="p-4 sm:p-5 text-xs sm:text-sm font-mono text-ink leading-relaxed whitespace-pre-wrap break-words">
+      <pre className="p-5 sm:p-6 text-xs sm:text-[13px] font-mono text-ink leading-[1.75] whitespace-pre-wrap break-words">
         {prompt.content}
       </pre>
     </div>
   );
 };
-
