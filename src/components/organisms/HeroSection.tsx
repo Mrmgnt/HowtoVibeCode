@@ -1,70 +1,94 @@
 import React from 'react';
+import { MGNIFY_URL } from '../../data/vibeStages';
+import { useAppDispatch } from '../../store/hooks';
+import { setActiveStageId } from '../../store/slices/uiSlice';
 import { Button } from '../atoms/Button';
 import { Icon } from '../atoms/Icon';
+import { PipelineMap } from '../molecules/PipelineMap';
 
 export const HeroSection: React.FC = () => {
+  const dispatch = useAppDispatch();
+
+  const handleStartReading = () => {
+    dispatch(setActiveStageId(1));
+    const el = document.getElementById('tahap-1');
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({ top, behavior: 'smooth' });
+      window.history.replaceState(null, '', '#tahap-1');
+    }
+  };
+
   return (
-    <section id="mulai" className="min-h-[819px] flex flex-col items-center justify-center text-center w-full pt-48 pb-stack-lg relative">
-      <div className="absolute inset-0 z-[-1] bg-[linear-gradient(45deg,rgba(250,250,250,0.8)_0%,rgba(240,240,240,0.4)_50%,rgba(250,250,250,0.8)_100%)] animate-hero-gradient opacity-70 rounded-3xl"></div>
-      <h1 className="font-h1 text-[3.5rem] md:text-h1 text-primary tracking-tighter mb-8 max-w-4xl hover:tracking-normal hover:scale-[1.01] transition-all duration-700 cursor-default">
-        How To Vibe Code By Razki
-      </h1>
-      <p className="font-body-lg text-body-lg text-secondary max-w-2xl mb-12 font-light">
-        Website tutorial vibe code. Web ini di-code dengan vibes chill parah, dengan metode yang gampang banget—bahkan <span className="font-semibold text-primary">Prabowo</span> juga bisa lakuin ini!
-      </p>
-      <Button variant="outline" className="group" onClick={() => {
-        const element = document.getElementById('fase-1');
-        if (element) {
-          const headerOffset = 100;
-          const elementPosition = element.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-          window.scrollTo({ top: offsetPosition, behavior: "smooth" });
-        }
-      }}>
-        <Icon name="play_circle" className="font-light animate-[pulse_3s_ease-in-out_infinite] group-hover:animate-none" style={{ fontVariationSettings: "'wght' 200" }} />
-        <span className="font-label-sm text-label-sm uppercase tracking-widest ml-3">Mulai Belajar</span>
-      </Button>
+    <section
+      id="alur-kerja"
+      className="w-full pt-8 sm:pt-12 lg:pt-16 pb-10 sm:pb-14 scroll-mt-24"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-10 sm:mb-12">
+        <div className="lg:col-span-7">
+          <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-ink tracking-tight leading-[1.15]">
+            Panduan Terstruktur Membangun Aplikasi Web Bersama Agen AI
+          </h1>
+          <p className="mt-5 text-base sm:text-lg text-ink-secondary leading-relaxed max-w-2xl">
+            How to Vibe Code disusun oleh Razki sebagai pegangan praktis bagi siapa saja yang ingin mengembangkan perangkat lunak secara terarah. Alur kerjanya membagi proses pembangunan produk menjadi delapan tahap yang jelas, mulai dari perumusan dokumen PRD, perancangan UI/UX, hingga aplikasi siap dirilis ke publik.
+          </p>
 
-      {/* Tools & Skills Section */}
-      <div className="mt-24 w-full flex flex-col items-center">
-        <h2 className="font-label-sm text-label-sm text-neutral-400 uppercase tracking-[0.3em] mb-8">Tools & Skills You Need</h2>
-        
-        <div className="flex flex-wrap justify-center gap-8 md:gap-12 mb-12">
-          <div className="flex flex-col items-center gap-2 group">
-            <Icon name="terminal" className="text-3xl text-neutral-300 group-hover:text-black transition-colors" />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 group-hover:text-black transition-colors">Codex</span>
-          </div>
-          <div className="flex flex-col items-center gap-2 group">
-            <Icon name="psychology" className="text-3xl text-neutral-300 group-hover:text-black transition-colors" />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 group-hover:text-black transition-colors">Antigravity</span>
-          </div>
-          <div className="flex flex-col items-center gap-2 group">
-            <Icon name="design_services" className="text-3xl text-neutral-300 group-hover:text-black transition-colors" />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 group-hover:text-black transition-colors">Stitch</span>
-          </div>
-          <div className="flex flex-col items-center gap-2 group">
-            <Icon name="javascript" className="text-3xl text-neutral-300 group-hover:text-black transition-colors" />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 group-hover:text-black transition-colors">React</span>
-          </div>
-          <div className="flex flex-col items-center gap-2 group">
-            <Icon name="description" className="text-3xl text-neutral-300 group-hover:text-black transition-colors" />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 group-hover:text-black transition-colors">Tailwind</span>
-          </div>
-          <div className="flex flex-col items-center gap-2 group">
-            <Icon name="storage" className="text-3xl text-neutral-300 group-hover:text-black transition-colors" />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 group-hover:text-black transition-colors">PostgREST</span>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Button variant="primary" onClick={handleStartReading}>
+              <span>Pelajari Tahap 01</span>
+              <Icon name="arrow-down" className="w-4 h-4" />
+            </Button>
+
+            <a
+              href={MGNIFY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-md text-sm font-semibold bg-surface text-ink border border-border-strong hover:bg-surface-muted transition-colors"
+            >
+              <span>Susun PRD dengan mgnify by Razki</span>
+              <Icon name="external" className="w-4 h-4" />
+            </a>
           </div>
         </div>
 
-        <div className="w-full max-w-3xl aspect-[21/9] rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.08)] border border-surface-variant relative">
-          <img 
-            alt="Abstract minimalist 3D rendering with soft lighting and smooth gray curves" 
-            className="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-1000 ease-out" 
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnj__SNRh4zQwAQqeijeYQRy1RSb0CiXOQxt5902e19hv_wnL5F42ugnkRsM9AVw7pw-AryFRlN6G8Tcwi5CdCSEZI38lOlav3sZ9A87u4EJMBEBvuh0bsuyxEmli8lg6PwxpgOhV3i4hOImeTwhFMiaOmWtq3kMrezFa2loKtfQ03W-dmgKtUN0DWW_NPx1PznlG9f-1sYk0Ey-BeJD-6Z6nB4WN1nik6MtjFraV1lY1bTMBVI3VwnP6hdxteLlkIbo0O0sQXY84"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
-        </div>
+        <aside
+          aria-label="Ringkasan dokumen panduan"
+          className="lg:col-span-5 rounded-lg border border-border-subtle bg-surface-muted/70 p-5 sm:p-6"
+        >
+          <div className="font-mono text-xs font-semibold text-ink-tertiary pb-3 mb-4 border-b border-border-subtle">
+            Ringkasan buku panduan
+          </div>
+          <dl className="space-y-3 text-sm">
+            <div className="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <dt className="text-ink-tertiary font-medium">Penyusun</dt>
+              <dd className="text-ink font-semibold sm:text-right">Razki (MagnetDev / RazDev)</dd>
+            </div>
+            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 pt-2 border-t border-border-subtle/70">
+              <dt className="text-ink-tertiary font-medium">Cakupan Alur</dt>
+              <dd className="text-ink font-semibold sm:text-right">7 Tahap Inti + 1 Tahap Pengujian</dd>
+            </div>
+            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 pt-2 border-t border-border-subtle/70">
+              <dt className="text-ink-tertiary font-medium">Alat Bantu PRD</dt>
+              <dd className="sm:text-right">
+                <a
+                  href={MGNIFY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent font-semibold underline underline-offset-4 hover:opacity-85"
+                >
+                  mgnify by Razki (PRDPlanner)
+                </a>
+              </dd>
+            </div>
+            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 pt-2 border-t border-border-subtle/70">
+              <dt className="text-ink-tertiary font-medium">Standar Antarmuka</dt>
+              <dd className="text-ink font-semibold sm:text-right">DESIGN.md + Filter Anti-Slop</dd>
+            </div>
+          </dl>
+        </aside>
       </div>
+
+      <PipelineMap />
     </section>
   );
 };

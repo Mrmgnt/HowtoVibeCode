@@ -1,73 +1,26 @@
-# React + TypeScript + Vite
+# How to Vibe Code oleh Razki
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Panduan terstruktur delapan tahap untuk membangun aplikasi web bersama agen AI, menggunakan bahasa Indonesia formal yang ringkas dan mudah dipahami.
 
-Currently, two official plugins are available:
+## Cakupan 8 Tahap
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. **Perencanaan & Dokumen PRD** (`mgnify by Razki`, ChatGPT, Gemini, DeepSeek, Claude)
+2. **Desain Antarmuka (UI/UX)** (`Google Stitch`, `uiux/DESIGN.md`)
+3. **Implementasi Frontend** (`Gemini / Antigravity`, `Codex`, `Windsurf`, `Claude Code`)
+4. **Pengembangan Backend & Basis Data**
+5. **Integrasi API & Koneksi Frontend**
+6. **Implementasi Autentikasi**
+7. **Persiapan Rilis & Publikasi (Deployment)**
+8. **Pengujian Aplikasi & Audit Kualitas (Opsional)**
 
-## React Compiler
+## Rujukan Penyusunan PRD
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Pembaca juga dapat menyusun dokumen PRD secara terpandu menggunakan **mgnify by Razki**: [https://mgnify.vercel.app](https://mgnify.vercel.app).
 
-## Expanding the ESLint configuration
+## Menjalankan Proyek Secara Lokal
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
+npm run build
 ```

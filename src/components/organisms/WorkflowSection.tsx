@@ -1,92 +1,271 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { MGNIFY_URL, VIBE_STAGES } from '../../data/vibeStages';
+import { useAppDispatch, useAppSelector } from '../../store/hooks';
+import { setActiveStageId, setPlanningMethod } from '../../store/slices/uiSlice';
+import { Badge } from '../atoms/Badge';
+import { Icon } from '../atoms/Icon';
+import { PromptBlock } from '../molecules/PromptBlock';
 
 export const WorkflowSection: React.FC = () => {
+  const dispatch = useAppDispatch();
+  const activeStageId = useAppSelector((state) => state.ui.activeStageId);
+  const planningMethod = useAppSelector((state) => state.ui.planningMethod);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const probe = window.scrollY + 180;
+      let current = VIBE_STAGES[0].number;
+      for (const stage of VIBE_STAGES) {
+        const el = document.getElementById(stage.anchorId);
+        if (el && probe >= el.offsetTop) {
+          current = stage.number;
+        }
+      }
+      dispatch(setActiveStageId(current));
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [dispatch]);
+
+  const scrollToStage = (stageNumber: number, anchorId: string) => {
+    dispatch(setActiveStageId(stageNumber));
+    const el = document.getElementById(anchorId);
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({ top, behavior: 'smooth' });
+      window.history.replaceState(null, '', `#${anchorId}`);
+    }
+  };
+
+  const handlePlanningTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const next = planningMethod === 'mgnify' ? 'manual' : 'mgnify';
+      dispatch(setPlanningMethod(next));
+      const targetId = next === 'mgnify' ? 'tab-mgnify' : 'tab-manual';
+      document.getElementById(targetId)?.focus();
+    }
+  };
+
   return (
-    <section className="w-full py-stack-lg mb-24">
-      <div className="mb-stack-md flex justify-between items-end border-b border-surface-variant pb-8">
+    <section id="panduan-tahap" className="w-full py-10 sm:py-16 scroll-mt-24">
+      <div className="pb-6 mb-8 sm:mb-10 border-b border-border-subtle flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h2 className="font-h2 text-h2 text-primary">Tutorial Flow</h2>
-          <p className="font-body-md text-body-md text-secondary mt-2">Langkah-langkah ngoding santai ala Vibe Code.</p>
+          <p className="font-mono text-xs font-semibold text-accent">
+            Langkah pengerjaan berurutan
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mt-1">
+            Delapan Tahap Pengembangan Aplikasi
+          </h2>
         </div>
+        <p className="text-sm text-ink-secondary max-w-md">
+          Ikuti urutan dari Tahap 01 hingga Tahap 08. Setiap tahap dilengkapi daftar perangkat, keluaran berkas yang diharapkan, dan contoh prompt siap salin.
+        </p>
       </div>
-      
-      <div className="grid grid-cols-1 gap-12 w-full">
-        {/* Step 1: Planning */}
-        <div id="fase-1" className="scroll-mt-32 bg-surface-container-lowest rounded-xl border border-surface-variant p-8 md:p-12 hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)] transition-shadow duration-300">
-          <div className="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-2">Fase 01</div>
-          <h3 className="font-h3 text-h3 text-primary mb-4">Planning (PRD/Analyst System)</h3>
-          <p className="font-body-md text-body-md text-secondary mb-4">
-            Bisa pakai Codex, Antigravity, atau AI dev tools lainnya (ingat kalau di Codex bisa tekan <kbd className="bg-surface-variant px-2 rounded">Shift+Tab</kbd> buat nyalain planning mode). Poin PRD yang disarankan: Overview, Requirement, Core Features, User Flow, Architecture, Sequence Diagram, Database Schema, Tech Stack. Bisa pakai tools analisis kayak BMAD-method, Openspec, Speckit dll.
-          </p>
-          <div className="bg-surface-container-low p-6 rounded-lg text-sm font-mono text-on-surface-variant overflow-x-auto whitespace-pre-wrap">
-            <span className="text-secondary-fixed-dim">Contoh Prompt:</span><br/>
-            buatkan saya prd planning untuk dev web aplikasi pencatatan keuangan, flow nya adalah sebagai berikut: <br/>
-            1. saya membuka web dan input pengeluaran atau pendapatan saya, contoh beli ayam 12 ribu, lalu ada form untuk mengisi<br/>
-            2. lalu data masuk dan langsung tercatat ke database<br/>
-            3. di web nya terdapat menu dashboard, report bulanan pengeluaran, dan menu untuk input dan melihat pengeluaran atau pemasukan<br/><br/>
-            buatkan prd dengan point-point ini (Overview, Requirement, dll). Tanyakan saya dulu dan buat planning mendetail sebelum kasih saya final prd nya.
-          </div>
-        </div>
 
-        {/* Step 2: Design UI/UX */}
-        <div id="fase-2" className="scroll-mt-32 bg-surface-container-lowest rounded-xl border border-surface-variant p-8 md:p-12 hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)] transition-shadow duration-300">
-          <div className="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-2">Fase 02</div>
-          <h3 className="font-h3 text-h3 text-primary mb-4">Design UI / UX</h3>
-          <p className="font-body-md text-body-md text-secondary mb-4">
-            Bisa pakai Google Stitch (karna free) atau Figma AI Design, opsional lain seperti Claude Design. Biar lebih akurat, bisa gunain LLM kesayangan (ChatGPT, Gemini, dll) buat bikin promptnya dulu. Hasil JSON atau ZIP jangan lupa ditaro di folder vibes project.
-          </p>
-          <div className="bg-surface-container-low p-6 rounded-lg text-sm font-mono text-on-surface-variant overflow-x-auto whitespace-pre-wrap">
-            <span className="text-secondary-fixed-dim">Contoh Prompt di ChatGPT/Gemini:</span><br/>
-            buatkan saya prompt design web app untuk di prompt google stitch dengan prd seperti ini (masukan file prd nya). tanyakan saya mendetail designnya ke saya sebelum kasih output prompt yang akan digunakan di google stitch.
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <aside
+          aria-label="Daftar lompat cepat 8 tahap"
+          className="lg:col-span-3 lg:sticky lg:top-24 rounded-lg border border-border-subtle bg-surface p-3"
+        >
+          <div className="font-mono text-xs font-semibold text-ink-tertiary px-2.5 py-1.5 mb-1">
+            Indeks tahapan
           </div>
-        </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 gap-1.5">
+            {VIBE_STAGES.map((stage) => {
+              const isCurrent = activeStageId === stage.number;
+              return (
+                <button
+                  key={stage.number}
+                  type="button"
+                  onClick={() => scrollToStage(stage.number, stage.anchorId)}
+                  aria-current={isCurrent ? 'step' : undefined}
+                  className={`min-h-[44px] px-2.5 py-2 rounded-md text-left flex items-center gap-2.5 text-xs sm:text-sm transition-colors ${
+                    isCurrent
+                      ? 'bg-accent text-on-accent font-semibold'
+                      : 'text-ink-secondary hover:text-ink hover:bg-surface-muted'
+                  }`}
+                >
+                  <span className="font-mono text-xs shrink-0">{stage.code}</span>
+                  <span className="truncate">{stage.shortTitle}</span>
+                </button>
+              );
+            })}
+          </div>
+        </aside>
 
-        {/* Step 3: Front End */}
-        <div id="fase-3" className="scroll-mt-32 bg-surface-container-lowest rounded-xl border border-surface-variant p-8 md:p-12 hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)] transition-shadow duration-300">
-          <div className="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-2">Fase 03</div>
-          <h3 className="font-h3 text-h3 text-primary mb-4">Design Front End</h3>
-          <p className="font-body-md text-body-md text-secondary mb-4">
-            Tinggal prompt ke Codex / Dev tool lainnya untuk buatkan front end base on PRD dan folder UI/UX kalian. Bisa tambahin skill/MCP server kaya Brad Frost biar struktur file lebih rapi.
-          </p>
-          <div className="bg-surface-container-low p-6 rounded-lg text-sm font-mono text-on-surface-variant overflow-x-auto whitespace-pre-wrap">
-            <span className="text-secondary-fixed-dim">Contoh Prompt:</span><br/>
-            create a frontend with next js, tailwindcss and shadcn , use skill ai brad frost for implement frontend and design ui/ux refer from @(folder ui/ux) and prd refer from @(folder/file prd nya).
-          </div>
-        </div>
+        <div className="lg:col-span-9 space-y-8 sm:space-y-10">
+          {VIBE_STAGES.map((stage) => (
+            <article
+              key={stage.number}
+              id={stage.anchorId}
+              className={`scroll-mt-24 rounded-lg border bg-surface p-5 sm:p-8 ${
+                stage.isOptional
+                  ? 'border-dashed border-border-strong'
+                  : 'border-border-subtle'
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-border-subtle">
+                <div className="flex items-center gap-3">
+                  <span
+                    className={`w-9 h-9 rounded-md font-mono text-sm font-bold inline-flex items-center justify-center ${
+                      stage.isOptional
+                        ? 'border-2 border-dashed border-ink text-ink bg-canvas'
+                        : 'bg-ink text-canvas'
+                    }`}
+                  >
+                    {stage.code}
+                  </span>
+                  <div>
+                    <div className="font-mono text-xs text-ink-tertiary">
+                      {stage.phaseGroup}
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-ink">
+                      {stage.title}
+                    </h3>
+                  </div>
+                </div>
 
-        {/* Step 4: Backend */}
-        <div id="fase-4" className="scroll-mt-32 bg-surface-container-lowest rounded-xl border border-surface-variant p-8 md:p-12 hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)] transition-shadow duration-300">
-          <div className="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-2">Fase 04</div>
-          <h3 className="font-h3 text-h3 text-primary mb-4">Backend</h3>
-          <p className="font-body-md text-body-md text-secondary mb-4">
-            Memanfaatkan API route handlers, Drizzle ORM, PostgREST dan integrasi Better Auth. Hapus data dummy dan amankan (protect) jalurnya.
-          </p>
-          <div className="bg-surface-container-low p-6 rounded-lg text-sm font-mono text-on-surface-variant overflow-x-auto whitespace-pre-wrap space-y-4">
-            <p><span className="text-secondary-fixed-dim">Prompt 1:</span><br/>
-            now create the file backend. utilize API route handlers, drizzle ORM and better auth and use postgrest , dont forget base on prd @prd</p>
-            <p><span className="text-secondary-fixed-dim">Prompt 2:</span><br/>
-            run a postgrest docker instance and connect to it, use custom port, then run migration and seed and add drizzle studio script</p>
-            <p><span className="text-secondary-fixed-dim">Prompt 3:</span><br/>
-            now integrate the api and better auth client to frontend remove the dummy data and use real data from api, also implemen the auth, protect the whole app</p>
-          </div>
-        </div>
+                {stage.isOptional && <Badge tone="dashed">Tahap Opsional</Badge>}
+              </div>
 
-        {/* Step 5: Deployment */}
-        <div id="fase-5" className="scroll-mt-32 bg-primary rounded-xl p-8 md:p-12 relative overflow-hidden group hover:shadow-[0_20px_60px_rgba(0,0,0,0.12)] transition-all duration-500">
-          <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.05)_50%,transparent_75%,transparent_100%)] bg-[length:250%_250%,100%_100%] animate-[gradient_3s_linear_infinite] pointer-events-none"></div>
-          <div className="relative z-10 w-full">
-            <div className="font-label-sm text-label-sm text-white/50 uppercase tracking-widest mb-2">Fase 05</div>
-            <h3 className="font-h3 text-h3 text-white mb-4">Deployment</h3>
-            <p className="font-body-md text-body-md text-white/80 mb-6">
-              Buat new chat aja di Codex / Antigravity khusus deploy biar context fokus ke deployment. Jangan lupa nyalain planning mode (<kbd className="bg-white/20 px-2 rounded">Shift+Tab</kbd>).
-            </p>
-            <div className="bg-black/20 backdrop-blur-md p-6 rounded-lg text-sm font-mono text-white/90 overflow-x-auto whitespace-pre-wrap">
-              <span className="text-white/60">Contoh Prompt:</span><br/>
-              need to prepare deployment<br/>
-              1. run a build and fix any error<br/>
-              2. create github repo and push
-            </div>
-          </div>
+              <div className="flex flex-wrap items-center gap-2 mb-5">
+                <span className="text-xs font-medium text-ink-tertiary mr-1">
+                  Perangkat:
+                </span>
+                {stage.tools.map((tool) => (
+                  <Badge
+                    key={tool}
+                    tone={tool.includes('mgnify') ? 'accent' : 'neutral'}
+                  >
+                    {tool}
+                  </Badge>
+                ))}
+              </div>
+
+              <p className="text-sm sm:text-base text-ink-secondary leading-relaxed mb-5">
+                {stage.summary}
+              </p>
+
+              <div className="rounded-md bg-surface-muted border border-border-subtle px-4 py-3 mb-6 text-xs sm:text-sm">
+                <span className="font-semibold text-ink">Hasil tahap ini: </span>
+                <span className="text-ink-secondary">{stage.deliverable}</span>
+              </div>
+
+              <div className="mb-6">
+                <h4 className="text-sm font-bold text-ink mb-2.5">
+                  Poin penting yang perlu diperhatikan:
+                </h4>
+                <ul className="space-y-2">
+                  {stage.checklist.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2.5 text-sm text-ink-secondary leading-relaxed"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="font-mono text-xs font-bold text-accent mt-1 shrink-0"
+                      >
+                        &bull;
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {stage.number === 1 ? (
+                <div>
+                  <div
+                    role="tablist"
+                    aria-label="Pilihan cara menyusun PRD pada Tahap 01"
+                    className="flex flex-wrap gap-2 mb-4"
+                  >
+                    <button
+                      id="tab-mgnify"
+                      type="button"
+                      role="tab"
+                      aria-selected={planningMethod === 'mgnify'}
+                      aria-controls="panel-mgnify"
+                      tabIndex={planningMethod === 'mgnify' ? 0 : -1}
+                      onClick={() => dispatch(setPlanningMethod('mgnify'))}
+                      onKeyDown={handlePlanningTabKeyDown}
+                      className={`min-h-[44px] px-4 py-2 rounded-md text-xs sm:text-sm font-semibold border transition-colors ${
+                        planningMethod === 'mgnify'
+                          ? 'bg-accent text-on-accent border-accent'
+                          : 'bg-canvas text-ink border-border-strong hover:bg-surface-muted'
+                      }`}
+                    >
+                      Opsi A: Gunakan mgnify by Razki
+                    </button>
+                    <button
+                      id="tab-manual"
+                      type="button"
+                      role="tab"
+                      aria-selected={planningMethod === 'manual'}
+                      aria-controls="panel-manual"
+                      tabIndex={planningMethod === 'manual' ? 0 : -1}
+                      onClick={() => dispatch(setPlanningMethod('manual'))}
+                      onKeyDown={handlePlanningTabKeyDown}
+                      className={`min-h-[44px] px-4 py-2 rounded-md text-xs sm:text-sm font-semibold border transition-colors ${
+                        planningMethod === 'manual'
+                          ? 'bg-accent text-on-accent border-accent'
+                          : 'bg-canvas text-ink border-border-strong hover:bg-surface-muted'
+                      }`}
+                    >
+                      Opsi B: Tulis Prompt Manual di LLM
+                    </button>
+                  </div>
+
+                  {planningMethod === 'mgnify' ? (
+                    <div
+                      id="panel-mgnify"
+                      role="tabpanel"
+                      aria-labelledby="tab-mgnify"
+                      className="rounded-lg border border-border-subtle bg-canvas p-5"
+                    >
+                      <h4 className="text-base font-bold text-ink">
+                        Menyusun PRD Terpandu melalui mgnify by Razki
+                      </h4>
+                      <p className="text-sm text-ink-secondary leading-relaxed mt-2">
+                        Apabila Anda ingin menghasilkan dokumen PRD lengkap tanpa menyusun struktur prompt secara manual, buka{' '}
+                        <strong className="font-semibold text-ink">mgnify by Razki</strong>. Masukkan gambaran singkat aplikasi yang ingin dibangun, jawab pertanyaan klarifikasi otomatis, lalu unduh atau salin hasil PRD Markdown ke dalam berkas{' '}
+                        <code className="font-mono text-xs text-ink">docs/PRD.md</code> di proyek Anda.
+                      </p>
+                      <div className="mt-4">
+                        <a
+                          href={MGNIFY_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-md text-xs sm:text-sm font-semibold bg-ink text-canvas hover:opacity-90 transition-opacity"
+                        >
+                          <span>Mulai Buat PRD di mgnify by Razki</span>
+                          <Icon name="external" className="w-4 h-4" />
+                        </a>
+                      </div>
+                    </div>
+                  ) : (
+                    <div
+                      id="panel-manual"
+                      role="tabpanel"
+                      aria-labelledby="tab-manual"
+                    >
+                      {stage.prompts.map((prompt) => (
+                        <PromptBlock key={prompt.id} prompt={prompt} />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {stage.prompts.map((prompt) => (
+                    <PromptBlock key={prompt.id} prompt={prompt} />
+                  ))}
+                </div>
+              )}
+            </article>
+          ))}
         </div>
       </div>
     </section>

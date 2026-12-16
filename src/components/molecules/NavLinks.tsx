@@ -1,66 +1,76 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useAppDispatch } from '../../store/hooks';
+import { setMobileNav } from '../../store/slices/uiSlice';
 
-export const NavLinks: React.FC = () => {
-  const [activeId, setActiveId] = useState('');
+interface NavLinksProps {
+  orientation?: 'horizontal' | 'vertical';
+}
+
+const NAV_ITEMS = [
+  { id: 'alur-kerja', label: 'Alur Kerja' },
+  { id: 'mgnify', label: 'mgnify PRD' },
+  { id: 'prinsip', label: 'Prinsip Dasar' },
+  { id: 'panduan-tahap', label: 'Panduan 8 Tahap' },
+];
+
+export const NavLinks: React.FC<NavLinksProps> = ({ orientation = 'horizontal' }) => {
+  const dispatch = useAppDispatch();
+  const [activeSection, setActiveSection] = useState<string>('alur-kerja');
 
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = ['mulai', 'konsep', 'fase-1', 'fase-2', 'fase-3', 'fase-4', 'fase-5'];
-      let currentId = '';
-      
-      const scrollPosition = window.scrollY + 100;
-
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el) {
-          const offsetTop = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + height) {
-            currentId = id;
-          }
+    const updateActive = () => {
+      const probeY = window.scrollY + 140;
+      let matched = NAV_ITEMS[0].id;
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (el && probeY >= el.offsetTop) {
+          matched = item.id;
         }
       }
-      setActiveId(currentId);
+      setActiveSection(matched);
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // init on mount
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', updateActive, { passive: true });
+    updateActive();
+    return () => window.removeEventListener('scroll', updateActive);
   }, []);
 
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+  const handleNavigate = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
-    const element = document.getElementById(id);
-    if (element) {
-      const headerOffset = 100;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth"
-      });
+    dispatch(setMobileNav(false));
+    const el = document.getElementById(id);
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY - 88;
+      window.scrollTo({ top, behavior: 'smooth' });
+      window.history.replaceState(null, '', `#${id}`);
     }
   };
 
-  const getLinkClass = (id: string) => {
-    const isActive = activeId === id;
-    const baseClass = "transition-all duration-300 active:scale-[0.98] pb-1 border-b-2 font-semibold ";
-    if (isActive) {
-      return baseClass + "text-black dark:text-white border-black dark:border-white";
-    }
-    return baseClass + "text-neutral-400 dark:text-neutral-500 border-transparent hover:text-black dark:hover:text-white";
-  };
+  const containerClasses =
+    orientation === 'vertical'
+      ? 'flex flex-col items-stretch gap-1 w-full'
+      : 'flex items-center gap-2 lg:gap-4';
 
   return (
-    <div className="flex flex-col md:flex-row items-center gap-6 lg:gap-8 font-['Inter'] tracking-tight text-sm">
-      <a className={getLinkClass('mulai')} href="#mulai" onClick={(e) => handleClick(e, 'mulai')}>Mulai</a>
-      <a className={getLinkClass('konsep')} href="#konsep" onClick={(e) => handleClick(e, 'konsep')}>Konsep</a>
-      <a className={getLinkClass('fase-1')} href="#fase-1" onClick={(e) => handleClick(e, 'fase-1')}>Planning</a>
-      <a className={getLinkClass('fase-2')} href="#fase-2" onClick={(e) => handleClick(e, 'fase-2')}>UI/UX</a>
-      <a className={getLinkClass('fase-3')} href="#fase-3" onClick={(e) => handleClick(e, 'fase-3')}>Frontend</a>
-      <a className={getLinkClass('fase-4')} href="#fase-4" onClick={(e) => handleClick(e, 'fase-4')}>Backend</a>
-      <a className={getLinkClass('fase-5')} href="#fase-5" onClick={(e) => handleClick(e, 'fase-5')}>Deployment</a>
+    <div className={containerClasses}>
+      {NAV_ITEMS.map((item) => {
+        const isActive = activeSection === item.id;
+        return (
+          <a
+            key={item.id}
+            href={`#${item.id}`}
+            onClick={(e) => handleNavigate(e, item.id)}
+            aria-current={isActive ? 'location' : undefined}
+            className={`min-h-[44px] px-3 inline-flex items-center text-sm font-medium rounded-md transition-colors ${
+              isActive
+                ? 'text-accent font-semibold bg-accent-soft/70'
+                : 'text-ink-secondary hover:text-ink hover:bg-surface-muted'
+            }`}
+          >
+            {item.label}
+          </a>
+        );
+      })}
     </div>
   );
 };

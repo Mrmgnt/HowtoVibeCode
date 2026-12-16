@@ -1,19 +1,56 @@
 import React from 'react';
+import { MGNIFY_URL } from '../../data/vibeStages';
+import { Icon } from '../atoms/Icon';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="w-full border-t border-neutral-100 dark:border-neutral-900 bg-white dark:bg-neutral-950 flex flex-col items-center justify-center gap-12 py-24 px-8 max-w-7xl mx-auto mt-auto">
-      <div className="text-lg font-black tracking-tighter text-neutral-900 dark:text-neutral-50 hover:tracking-wide transition-all duration-500 cursor-default">
-        Vibe Code.
+    <footer className="w-full border-t border-border-subtle bg-surface mt-auto">
+      <div className="max-w-manual mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <div className="text-base font-extrabold text-ink tracking-tight">
+            How to Vibe Code <span className="font-mono text-xs font-normal text-ink-tertiary">oleh Razki</span>
+          </div>
+          <p className="text-xs sm:text-sm text-ink-secondary mt-1.5 max-w-md">
+            Panduan praktis delapan tahap membangun perangkat lunak terstruktur bersama agen AI, dilengkapi rujukan penyusunan PRD melalui mgnify by Razki.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm font-medium">
+          <a
+            href="#alur-kerja"
+            className="min-h-[44px] px-3 inline-flex items-center rounded-md text-ink-secondary hover:text-ink hover:bg-surface-muted transition-colors"
+          >
+            Peta Alur
+          </a>
+          <a
+            href="#prinsip"
+            className="min-h-[44px] px-3 inline-flex items-center rounded-md text-ink-secondary hover:text-ink hover:bg-surface-muted transition-colors"
+          >
+            Prinsip Dasar
+          </a>
+          <a
+            href="#tahap-1"
+            className="min-h-[44px] px-3 inline-flex items-center rounded-md text-ink-secondary hover:text-ink hover:bg-surface-muted transition-colors"
+          >
+            Tahap 01 - 08
+          </a>
+          <a
+            href={MGNIFY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-md bg-accent-soft text-accent-soft-ink font-semibold hover:opacity-90 transition-opacity"
+          >
+            <span>mgnify by Razki</span>
+            <Icon name="external" className="w-3.5 h-3.5" />
+          </a>
+        </div>
       </div>
-      <div className="flex gap-8 font-['Inter'] text-[10px] tracking-[0.2em] uppercase font-semibold text-neutral-400 dark:text-neutral-600">
-        <a className="hover:text-neutral-900 dark:hover:text-neutral-50 transition-all opacity-80 hover:opacity-100 duration-500" href="#">Dokumentasi</a>
-        <a className="hover:text-neutral-900 dark:hover:text-neutral-50 transition-all opacity-80 hover:opacity-100 duration-500" href="#">Privasi</a>
-        <a className="hover:text-neutral-900 dark:hover:text-neutral-50 transition-all opacity-80 hover:opacity-100 duration-500" href="#">GitHub</a>
-        <a className="hover:text-neutral-900 dark:hover:text-neutral-50 transition-all opacity-80 hover:opacity-100 duration-500" href="#">Twitter</a>
-      </div>
-      <div className="font-['Inter'] text-[10px] tracking-[0.2em] uppercase font-semibold text-neutral-400 dark:text-neutral-600 opacity-50">
-        © 2026 Vibe Coding By Razki. Santuy Aja.
+
+      <div className="border-t border-border-subtle">
+        <div className="max-w-manual mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-ink-tertiary">
+          <span>&copy; 2026 How to Vibe Code oleh Razki.</span>
+          <span className="font-mono">8 Tahap: Perencanaan hingga Pengujian</span>
+        </div>
       </div>
     </footer>
   );

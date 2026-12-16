@@ -1,55 +1,58 @@
 import React from 'react';
-import { ConceptCard } from '../molecules/ConceptCard';
-import { Icon } from '../atoms/Icon';
+import { CORE_PRINCIPLES } from '../../data/vibeStages';
 
 export const ConceptSection: React.FC = () => {
   return (
-    <section id="konsep" className="w-full py-stack-lg flex flex-col items-center scroll-mt-24">
-      <div className="text-center mb-stack-md">
-        <h2 className="font-h2 text-h2 text-primary mb-4">Konsep</h2>
-        <div className="w-12 h-[1px] bg-outline-variant mx-auto"></div>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-6xl w-full mt-12">
-        <ConceptCard 
-          iconName="alt_route" 
-          title="Draft Flow" 
-          description="Siklus ringkas Vibe Coding: Planning (PRD) ➔ Design UI/UX ➔ Implementation (Front & Back) ➔ Deployment. Semua dilakukan dalam satu context flow yang teratur." 
-        />
-        <ConceptCard 
-          iconName="tips_and_updates" 
-          title="Vibe Skills & Methods" 
-          description="Gunakan skill seperti Brad Frost (Atomic Design), RTK (Redux), dan Caveman Methodology. Struktur yang rapi bikin AI lebih pinter dan minim error." 
-        />
-        <ConceptCard 
-          iconName="savings" 
-          title="Token & API Tips" 
-          description="Hemat token/biaya API dengan memasukkan knowledge di awal prompt. Fokus pada satu tugas per-chat agar context tidak bengkak dan hasil lebih akurat." 
-        />
+    <section id="prinsip" className="w-full py-10 sm:py-14 scroll-mt-24">
+      <div className="max-w-3xl mb-8">
+        <p className="font-mono text-xs font-semibold text-accent">
+          Fondasi metodologi
+        </p>
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mt-1">
+          Empat Prinsip Kerja Agar Hasil Kode Terukur
+        </h2>
+        <p className="mt-3 text-sm sm:text-base text-ink-secondary leading-relaxed">
+          Vibe coding bukan berarti menyerahkan seluruh keputusan secara acak kepada AI. Kualitas aplikasi ditentukan oleh seberapa rapi Anda menyiapkan dokumen acuan, membatasi ruang lingkup percakapan, dan menyaring mutu antarmuka.
+        </p>
       </div>
 
-      <div className="mt-16 p-8 bg-surface-container-low rounded-2xl max-w-4xl w-full border border-surface-variant">
-        <h3 className="font-h3 text-xl mb-4 flex items-center gap-2">
-          <Icon name="lightbulb" className="text-yellow-500" />
-          Pro Tips untuk Hasil Maksimal
-        </h3>
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-secondary">
-          <li className="flex gap-2">
-            <span className="text-primary font-bold">•</span>
-            <span>Gunakan **Caveman Method** (Pragmatic HTML/Tailwind) untuk menghindari bloat library yang berat.</span>
-          </li>
-          <li className="flex gap-2">
-            <span className="text-primary font-bold">•</span>
-            <span>Selalu nyalakan **Planning Mode** di Codex (Shift+Tab) sebelum eksekusi code besar.</span>
-          </li>
-          <li className="flex gap-2">
-            <span className="text-primary font-bold">•</span>
-            <span>Gunakan **RTK (Redux Toolkit)** untuk global state agar logic data terpusat dan tidak berantakan di komponen.</span>
-          </li>
-          <li className="flex gap-2">
-            <span className="text-primary font-bold">•</span>
-            <span>Manfaatkan **Knowledge/Skills** di prompt awal untuk mengurangi repetisi penjelasan instruksi ke AI.</span>
-          </li>
-        </ul>
+      <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-border-subtle rounded-lg overflow-hidden bg-surface">
+        {CORE_PRINCIPLES.map((item) => (
+          <article
+            key={item.index}
+            className="p-6 sm:p-7 border-r border-b border-border-subtle flex flex-col justify-between gap-4"
+          >
+            <div>
+              <div className="font-mono text-xs font-semibold text-accent mb-2">
+                {item.index}
+              </div>
+              <h3 className="text-lg font-bold text-ink mb-2.5">{item.title}</h3>
+              <p className="text-sm text-ink-secondary leading-relaxed">
+                {item.summary}
+              </p>
+            </div>
+            <p className="pt-3 border-t border-border-subtle/70 text-xs text-ink font-medium leading-relaxed">
+              Praktik langsung: <span className="font-normal text-ink-secondary">{item.practice}</span>
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <div className="mt-6 rounded-lg bg-surface-muted border border-border-subtle px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs sm:text-sm">
+        <div className="text-ink font-semibold">
+          Kebiasaan teknis yang disarankan di setiap proyek:
+        </div>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-ink-secondary">
+          <span>
+            Mode Rencana: <kbd className="font-mono text-xs px-1.5 py-0.5 rounded bg-surface border border-border-strong text-ink">Shift + Tab</kbd> atau <code className="font-mono text-xs text-ink">/plan</code>
+          </span>
+          <span>
+            Rujukan Berkas: <code className="font-mono text-xs text-ink">@docs/PRD.md</code>
+          </span>
+          <span>
+            Pedoman Visual: <code className="font-mono text-xs text-ink">@uiux/DESIGN.md</code>
+          </span>
+        </div>
       </div>
     </section>
   );
